@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eights Gym &amp; Fitness — Always Open. Never Crowded.</title>
+<meta name="description" content="Eights Gym &amp; Fitness in Alburtis, PA. 24/7 access, great equipment, never crowded. Locally owned since day one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E13;
+  --surface:#11151C;
+  --surface-2:#161B24;
+  --line:rgba(255,255,255,.09);
+  --text:#F2F5F9;
+  --muted:#98A2B3;
+  --accent:#2E6BFF;
+  --accent-soft:rgba(46,107,255,.14);
+  --radius:14px;
+  --max:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:24px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.muted{color:var(--muted)}
+
+/* ---------- nav ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s}
+header.solid{background:rgba(11,14,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-size:24px;letter-spacing:.06em;text-transform:uppercase}
+.logo svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;
+  font-weight:600;font-size:15px;cursor:pointer;
+  transition:transform .18s var(--ease),background .2s,border-color .2s,color .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#4B82FF}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
+.menu-btn{display:none;background:none;border:0;color:var(--text);width:48px;height:48px;align-items:center;justify-content:center;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:72px;overflow:hidden}
+.hero-media{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 70% 10%,rgba(46,107,255,.22),transparent 60%),
+  linear-gradient(180deg,rgba(11,14,19,.55) 0%,rgba(11,14,19,.72) 45%,var(--bg) 100%),
+  url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=70") center/cover no-repeat,
+  #0d1118;
+}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero h1 .accent{color:var(--accent)}
+.hero-sub{max-width:44ch;margin-top:22px;color:#C6CEDA;font-size:clamp(1rem,1.6vw,1.15rem)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-strip{display:flex;gap:40px;flex-wrap:wrap;margin-top:52px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-strip div{min-width:120px}
+.hero-strip b{display:block;font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.hero-strip small{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section{padding:clamp(72px,10vw,132px) 0}
+.sec-head{max-width:56ch;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:14px}
+.sec-head p{margin-top:16px;color:var(--muted)}
+
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;transition:border-color .25s var(--ease),transform .25s var(--ease),background .25s;
+}
+.card:hover{border-color:rgba(46,107,255,.45);background:var(--surface-2);transform:translateY(-3px)}
+.card h3{font-size:1.5rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.icon{width:44px;height:44px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:20px;color:var(--accent)}
+.icon svg{width:22px;height:22px}
+
+/* floor / gallery */
+.floor{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;background:var(--surface-2);border:1px solid var(--line)}
+.tile:nth-child(1),.tile:nth-child(4){grid-row:span 1}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);opacity:.86}
+.tile:hover img{transform:scale(1.06)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px;font-family:"Barlow Condensed";font-size:20px;text-transform:uppercase;letter-spacing:.05em;background:linear-gradient(transparent,rgba(6,8,12,.88))}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;position:relative}
+.plan.featured{border-color:rgba(46,107,255,.55);background:linear-gradient(180deg,rgba(46,107,255,.10),transparent 55%),var(--surface)}
+.tag{position:absolute;top:-11px;left:34px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.price{font-family:"Barlow Condensed";font-size:60px;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.price sup{font-size:22px;vertical-align:super;margin-right:2px}
+.price small{font-size:15px;font-family:Inter;color:var(--muted);text-transform:none;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.plan li{display:flex;gap:11px;font-size:15px;color:#C6CEDA}
+.plan li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent)}
+.plan .btn{width:100%}
+
+/* hours / contact */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.info-list{display:grid;gap:2px;margin-top:30px;border-top:1px solid var(--line)}
+.info-list div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info-list span:first-child{color:var(--muted)}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:
+  radial-gradient(80% 60% at 30% 20%,rgba(46,107,255,.18),transparent),var(--surface-2);
+  display:grid;place-items:center;text-align:center;padding:30px}
+
+/* quote */
+.quote{background:var(--surface);border-block:1px solid var(--line)}
+.quote blockquote{max-width:24ch;font-family:"Barlow Condensed";font-size:clamp(2rem,4.6vw,3.4rem);text-transform:uppercase;line-height:1.06;margin:0}
+.quote .who{margin-top:22px;color:var(--muted);font-size:14px}
+
+/* footer */
+footer{padding:64px 0 40px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:.2s}
+.social a:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.social svg{width:19px;height:19px}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .g3,.plans{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:40px}
+  .floor{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .menu-btn{display:flex}
+  .nav-links.open{
+    display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(11,14,19,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 24px 22px;
+  }
+  .nav-links.open a{padding:15px 0;font-size:17px;color:var(--text);border-bottom:1px solid var(--line)}
+  .nav-links.open .btn{margin-top:16px}
+  .g2{grid-template-columns:1fr}
+}
+@media (max-width:520px){ .hero-strip{gap:26px} .card,.plan{padding:24px} }
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Eights Gym and Fitness, home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="10" r="6.2" stroke="#2E6BFF" stroke-width="2.4"/><circle cx="16" cy="22.4" r="6.2" stroke="currentColor" stroke-width="2.4"/></svg>
+      Eights
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="#facility">Facility</a>
+      <a href="#floor">The Floor</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-primary" href="#memberships">Join Now</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Alburtis, Pennsylvania · Locally Owned</p>
+      <h1><span>Always Open.</span><span>Never</span><span class="accent">Crowded.</span></h1>
+      <p class="hero-sub">A small private gym with serious equipment. Train at 5 a.m. or 11 p.m. — the rack is yours either way.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#memberships">See Memberships</a>
+        <a class="btn btn-ghost" href="#visit">Take a Tour</a>
+      </div>
+      <div class="hero-strip">
+        <div><b>24/7</b><small>Member Access</small></div>
+        <div><b>6,000</b><small>Sq. Ft. Floor</small></div>
+        <div><b>No.1</b><small>Rule: No Waiting</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITY -->
+  <section id="facility">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Why Eights</p>
+        <h2>Built for people who just want to train</h2>
+        <p>No sales floor, no contracts you can't read, no waiting fifteen minutes for a bench. Members get a fob and the run of the place.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>24 Hours, Every Day</h3>
+          <p>Fob access around the clock, including holidays. Your schedule sets the hours — not ours.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M20 9v6M7 6v12M17 6v12M7 12h10"/></svg></div>
+          <h3>Equipment That Lasts</h3>
+          <p>Power racks, plate-loaded machines, dumbbells to 120s, and cardio that's actually maintained.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87"/></svg></div>
+          <h3>Never a Crowd</h3>
+          <p>Membership is capped on purpose. Competitive lifters and first-timers share the floor comfortably.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6.5V12c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6.5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Secure &amp; Monitored</h3>
+          <p>Camera coverage throughout, keyed entry, and well-lit parking right outside the door.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17V7m6 10V4m6 13v-7m6 7V9"/></svg></div>
+          <h3>Always Improving</h3>
+          <p>New pieces rotate onto the floor every year, driven by what members actually ask for.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg></div>
+          <h3>Right in Alburtis</h3>
+          <p>Two minutes off Main Street. Free lot, no garage, no downtown traffic to fight through.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOOR -->
+  <section id="floor" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">The Floor</p>
+        <h2>Four zones. One membership.</h2>
+      </div>
+      <div class="floor reveal">
+        <figure class="tile"><img loading="lazy" width="600" height="800" alt="Row of power racks and barbells in the strength area" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70"><figcaption>Strength</figcaption></figure>
+        <figure class="tile"><img loading="lazy" width="600" height="800" alt="Dumbbell rack along a mirrored wall" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=70"><figcaption>Free Weights</figcaption></figure>
+        <figure class="tile"><img loading="lazy" width="600" height="800" alt="Treadmills and bikes in the cardio section" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=70"><figcaption>Cardio</figcaption></figure>
+        <figure class="tile"><img loading="lazy" width="600" height="800" alt="Open turf area with battle ropes and conditioning gear" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=70"><figcaption>Turf &amp; Conditioning</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote">
+    <div class="wrap split">
+      <blockquote class="reveal">"I've never once had to wait for a rack."</blockquote>
+      <div class="reveal">
+        <p class="muted">Members range from folks getting moving again to athletes training year-round. The one thing they agree on: it's quiet, it's clean, and the equipment works.</p>
+        <p class="who">— Concept copy for demonstration</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIPS -->
+  <section id="memberships">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Memberships</p>
+        <h2>Simple rates. No pressure.</h2>
+        <p>Month-to-month options with no initiation fee. Cancel with 30 days' notice — that's the whole policy.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Monthly</h3>
+          <p class="price"><sup>$</sup>X<small>/mo</small></p>
+          <p class="muted" style="font-size:14px">Rolling month-to-month</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>24/7 fob access</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Full floor, all equipment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>No initiation fee</li>
+          </ul>
+          <a class="btn btn-ghost" href="#visit">Get Started</a>
+        </div>
+        <div class="plan featured reveal">
+          <span class="tag">Most Popular</span>
+          <h3>Annual</h3>
+          <p class="price"><sup>$</sup>X<small>/yr</small></p>
+          <p class="muted" style="font-size:14px">Best value vs. monthly</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Everything in Monthly</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Rate locked for 12 months</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Bring a guest once a month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Priority on new equipment requests</li>
+          </ul>
+          <a class="btn btn-primary" href="#visit">Join Now</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Day Pass</h3>
+          <p class="price"><sup>$</sup>X<small>/day</small></p>
+          <p class="muted" style="font-size:14px">Visiting or trying us out</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Full access for one day</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>Credited toward your first month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>No sign-up required</li>
+          </ul>
+          <a class="btn btn-ghost" href="#visit">Stop In</a>
+        </div>
+      </div>
+      <p class="muted reveal" style="font-size:13px;margin-top:22px">Pricing is left as a placeholder in this concept — drop in the real rates before launch.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" class="quote">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Visit</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-top:14px">Come see the place</h2>
+        <p class="muted" style="margin-top:16px">Walk in during staffed hours for a tour, or call and we'll meet you there. Bring shoes — you're welcome to try the floor.</p>
+        <div class="info-list">
+          <div><span>Address</span><span>200 Franklin St., Alburtis, PA 18011</span></div>
+          <div><span>Phone</span><span><a href="tel:+14848625002">484.862.5002</a></span></div>
+          <div><span>Member Access</span><span>24 hours, 7 days</span></div>
+          <div><span>Staffed Hours</span><span>Mon–Fri 9a–6p · Sat 9a–1p</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tel:+14848625002">Call the Gym</a>
+          <a class="btn btn-ghost" href="https://maps.google.com/?q=200+Franklin+St+Alburtis+PA+18011" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2E6BFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="margin-inline:auto"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg>
+          <p style="font-family:'Barlow Condensed';font-size:26px;text-transform:uppercase;margin-top:14px">200 Franklin St.</p>
+          <p class="muted" style="font-size:14px">Alburtis, PA · Free parking on site</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="10" r="6.2" stroke="#2E6BFF" stroke-width="2.4"/><circle cx="16" cy="22.4" r="6.2" stroke="currentColor" stroke-width="2.4"/></svg>
+          Eights Gym &amp; Fitness
+        </a>
+        <p class="muted" style="margin-top:12px;font-size:14px;max-width:36ch">Always open. Great equipment. Never crowded.</p>
+        <div class="social">
+          <a href="https://instagram.com/eightsgym" target="_blank" rel="noopener" aria-label="Eights Gym on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://facebook.com/eightsgym" target="_blank" rel="noopener" aria-label="Eights Gym on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-3.5 1.4-3.5 3.6V11H8v3h2.5v7h3v-7H16l.5-3h-3V9.8c0-.6.2-.8.9-.8z"/></svg></a>
+          <a href="https://x.com/EightsGym" target="_blank" rel="noopener" aria-label="Eights Gym on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L21.8 21h-6l-4.4-5.7L6.2 21H3.1l7-8L2.6 3h6.2l4 5.3zm-1.1 16h1.7L7.7 4.8H5.9z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:14px">Explore</p>
+        <div style="display:grid;gap:10px;font-size:15px">
+          <a href="#facility" class="muted">Facility</a>
+          <a href="#floor" class="muted">The Floor</a>
+          <a href="#memberships" class="muted">Memberships</a>
+          <a href="#visit" class="muted">Visit</a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:14px">Contact</p>
+        <div style="display:grid;gap:10px;font-size:15px" class="muted">
+          <span>200 Franklin St.<br>Alburtis, PA 18011</span>
+          <a href="tel:+14848625002">484.862.5002</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Eights Gym &amp; Fitness</span>
+      <span>Unofficial design concept — not affiliated with Eights Gym.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('solid', window.scrollY > 40);
+onScroll();
+addEventListener('scroll', onScroll, {passive:true});
+
+const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+btn.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+  btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+menu.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+});
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en, i) => {
+      if (en.isIntersecting) { en.target.style.transitionDelay = (i * 45) + 'ms'; en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
